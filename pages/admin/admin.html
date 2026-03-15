@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../assets/site.css" />
+    <title>WestCoast Education | Admin</title>
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <a class="nav-brand" href="../../index.html">🎓 WestCoast Education</a>
+        <ul class="nav-links">
+          <li><a href="../../index.html">Hem</a></li>
+          <li><a class="active" href="./admin.html">Admin</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Lägg till kurs -->
+      <div class="section-header">
+        <h2>Lägg till ny kurs</h2>
+      </div>
+
+      <div class="form-container">
+        <div id="alert-course" class="alert alert-success"></div>
+
+        <div class="form-group">
+          <label for="courseTitle">Kurstitel</label>
+          <input type="text" id="courseTitle" placeholder="T.ex. React för Webbutvecklare" required />
+        </div>
+
+        <div class="form-group">
+          <label for="courseNumber">Kursnummer</label>
+          <input type="text" id="courseNumber" placeholder="T.ex. WE-201" required />
+        </div>
+
+        <div class="form-group">
+          <label for="courseDays">Antal dagar</label>
+          <input type="number" id="courseDays" placeholder="5" min="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="courseCost">Kostnad (SEK)</label>
+          <input type="number" id="courseCost" placeholder="9500" min="0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="courseDesc">Beskrivning</label>
+          <textarea id="courseDesc" rows="3" placeholder="Kort beskrivning av kursen"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="courseStartDate">Startdatum</label>
+          <input type="date" id="courseStartDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="courseTeacher">Lärare</label>
+          <input type="text" id="courseTeacher" placeholder="Lärarens namn" />
+        </div>
+
+        <div class="form-group">
+          <label for="courseImage">Bild-URL</label>
+          <input type="text" id="courseImage" placeholder="https://images.unsplash.com/..." />
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 1rem;">
+          <label><input type="checkbox" id="courseClassRoom" checked /> Klassrum</label>
+          <label><input type="checkbox" id="courseRemote" checked /> Distans</label>
+        </div>
+
+        <button id="add-course" class="btn btn-primary">Lägg till kurs</button>
+      </div>
+
+      <!-- Bokningar per kurs -->
+      <div class="section-header mt-2">
+        <h2>Bokningar per kurs</h2>
+        <p>Välj en kurs för att se bokade elever</p>
+      </div>
+
+      <div class="form-container">
+        <div class="form-group">
+          <label for="courseSelect">Välj kurs</label>
+          <select id="courseSelect">
+            <option value="">-- Välj en kurs --</option>
+          </select>
+        </div>
+
+        <div id="bookings-area">
+          <table class="admin-table" id="bookings-table" style="display: none;">
+            <thead>
+              <tr>
+                <th>Namn</th>
+                <th>E-post</th>
+                <th>Telefon</th>
+                <th>Typ</th>
+                <th>Bokningsdatum</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body">
+            </tbody>
+          </table>
+          <p id="no-bookings" style="display: none; color: var(--color-gray);">
+            Inga bokningar för denna kurs.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 WestCoast Education. Alla rättigheter förbehållna.</p>
+    </footer>
+
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

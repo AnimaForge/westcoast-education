@@ -1,0 +1,97 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Fullstack JavaScript UTveckling",
+      "courseNumber": "WE-101",
+      "days": 20,
+      "cost": 19500,
+      "classroom": true,
+      "remote": true,
+      "image": "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=250&fit=crop",
+      "startDate": "2026-05-12",
+      "description": "En heltäckande kurs i modern JavaScript, Node.js, Express och React."
+    },
+    {
+      "id": 2,
+      "title": "Python för Datavetenskap",
+      "courseNumber": "WE-102",
+      "days": 15,
+      "cost": 17500,
+      "classroom": true,
+      "remote": true,
+      "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=250&fit=crop",
+      "startDate": "2026-06-02",
+      "description": "Lär dig Python med pandas, NumPy och grunderna i maskininlärning."
+    },
+    {
+      "id": 3,
+      "title": "React & TypeScript Masterclass",
+      "courseNumber": "WE-103",
+      "days": 10,
+      "cost": 14500,
+      "classroom": false,
+      "remote": true,
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
+      "startDate": "2026-04-28",
+      "description": "Bygg produktionsklara applikationer med React och TypeScript."
+    },
+    {
+      "id": 4,
+      "title": "Cloud Arkitektur med AWS",
+      "courseNumber": "WE-104",
+      "days": 12,
+      "cost": 22000,
+      "classroom": true,
+      "remote": false,
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=250&fit=crop",
+      "startDate": "2026-09-15",
+      "description": "Designa skalbara molnlösningar med Amazon Web Services."
+    },
+    {
+      "id": 5,
+      "title": "UX/UI Design Fundamentals",
+      "courseNumber": "WE-105",
+      "days": 8,
+      "cost": 12000,
+      "classroom": true,
+      "remote": true,
+      "image": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=250&fit=crop",
+      "startDate": "2026-05-05",
+      "description": "Behärska principer för användarupplevelse och moderna UI-verktyg."
+    },
+    {
+      "id": 6,
+      "title": "DevOps & CI/CD Pipeline",
+      "courseNumber": "WE-106",
+      "days": 10,
+      "cost": 16500,
+      "classroom": false,
+      "remote": true,
+      "image": "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=400&h=250&fit=crop",
+      "startDate": "2026-08-18",
+      "description": "Automatisera driftsättning med Docker, Kubernetes och GitHub Actions."
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@westcoast.se",
+      "password": "medieinstitutet",
+      "phone": "0701234567",
+      "address": "Kungsgatan 1, Göteborg",
+      "role": "admin"
+    },
+    {
+      "name": "lasse",
+      "email": "lasse@gmail.com",
+      "password": "12341234",
+      "phone": "0703135947",
+      "address": "kebabvägen",
+      "role": "student",
+      "id": 2
+    }
+  ],
+  "bookings": []
+}

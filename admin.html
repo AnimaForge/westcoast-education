@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - WestCoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">WestCoast Education</a>
+      <div class="nav-links">
+        <a href="index.html">Kurser</a>
+        <a href="admin.html" class="active">Admin</a>
+        <div id="auth-nav"></div>
+      </div>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Administrationsverktyg</h2>
+
+    <!-- Add Course Form -->
+    <section class="admin-section">
+      <h3>Lägg till ny kurs</h3>
+      <form id="add-course-form" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course-title">Kurstitel</label>
+            <input type="text" id="course-title" required>
+          </div>
+          <div class="form-group">
+            <label for="course-number">Kursnummer</label>
+            <input type="text" id="course-number" placeholder="WE-XXX" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course-days">Antal dagar</label>
+            <input type="number" id="course-days" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="course-cost">Kostnad (SEK)</label>
+            <input type="number" id="course-cost" min="0" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course-start">Startdatum</label>
+            <input type="date" id="course-start" required>
+          </div>
+          <div class="form-group">
+            <label for="course-image">Bild-URL</label>
+            <input type="url" id="course-image" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="course-classroom" checked> Klassrum
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="course-remote" checked> Distans
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="course-description">Beskrivning</label>
+          <textarea id="course-description" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Lägg till kurs</button>
+        <p class="success-msg hidden" id="course-success"></p>
+      </form>
+    </section>
+
+    <!-- Course Management -->
+    <section class="admin-section">
+      <h3>Hantera kurser</h3>
+      <div class="admin-table-wrapper">
+        <table class="admin-table" id="courses-table">
+          <thead>
+            <tr>
+              <th>Kursnummer</th>
+              <th>Kurstitel</th>
+              <th>Dagar</th>
+              <th>Kostnad</th>
+              <th>Startdatum</th>
+              <th>Åtgärder</th>
+            </tr>
+          </thead>
+          <tbody id="courses-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bookings Per Course -->
+    <section class="admin-section">
+      <h3>Bokningar per kurs</h3>
+      <div class="form-group">
+        <label for="select-course">Välj kurs:</label>
+        <select id="select-course">
+          <option value="">-- Välj kurs --</option>
+        </select>
+      </div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table hidden" id="bookings-table">
+          <thead>
+            <tr>
+              <th>Kundnamn</th>
+              <th>E-post</th>
+              <th>Mobilnummer</th>
+              <th>Format</th>
+              <th>Bokningsdatum</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+      <p class="hidden" id="no-bookings">Inga bokningar för denna kurs.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WestCoast Education. Alla rättigheter förbehållna.</p>
+  </footer>
+
+  <script type="module" src="src/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WestCoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">WestCoast Education</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Kurser</a>
+        <a href="admin.html">Admin</a>
+        <div id="auth-nav"></div>
+      </div>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <h1>Utveckla din karriär med WestCoast Education</h1>
+      <p>Tekniska utbildningar inom IT sedan 1986. Klassrum, distans och on-demand.</p>
+    </section>
+
+    <!-- Course List -->
+    <section class="container" id="course-list-section">
+      <h2>Våra kurser</h2>
+      <div class="course-grid" id="course-grid"></div>
+    </section>
+
+    <!-- Course Detail (hidden by default) -->
+    <section class="container hidden" id="course-detail-section">
+      <button class="btn btn-secondary" id="back-to-list">&larr; Tillbaka till kurser</button>
+      <div id="course-detail"></div>
+    </section>
+
+    <!-- Login/Register Modal -->
+    <div class="modal hidden" id="auth-modal">
+      <div class="modal-content">
+        <button class="modal-close" id="close-modal">&times;</button>
+        <div id="auth-tabs">
+          <button class="tab active" data-tab="login">Logga in</button>
+          <button class="tab" data-tab="register">Registrera</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <h3>Logga in</h3>
+          <input type="email" id="login-email" placeholder="E-post" required>
+          <input type="password" id="login-password" placeholder="Lösenord" required>
+          <button type="submit" class="btn btn-primary">Logga in</button>
+          <p class="error-msg hidden" id="login-error"></p>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <h3>Skapa konto</h3>
+          <input type="text" id="reg-name" placeholder="Namn" required>
+          <input type="email" id="reg-email" placeholder="E-post" required>
+          <input type="password" id="reg-password" placeholder="Lösenord" required>
+          <input type="tel" id="reg-phone" placeholder="Mobilnummer" required>
+          <input type="text" id="reg-address" placeholder="Faktureringsadress" required>
+          <button type="submit" class="btn btn-primary">Registrera</button>
+          <p class="error-msg hidden" id="reg-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal hidden" id="booking-modal">
+      <div class="modal-content">
+        <button class="modal-close" id="close-booking">&times;</button>
+        <h3>Boka kurs</h3>
+        <div id="booking-summary"></div>
+        <form id="booking-form">
+          <div class="form-group">
+            <label>Välj format:</label>
+            <select id="booking-format">
+              <option value="classroom">Klassrum</option>
+              <option value="remote">Distans</option>
+            </select>
+          </div>
+          <div id="booking-user-info"></div>
+          <button type="submit" class="btn btn-primary">Bekräfta bokning</button>
+        </form>
+        <p class="success-msg hidden" id="booking-success"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WestCoast Education. Alla rättigheter förbehållna.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
